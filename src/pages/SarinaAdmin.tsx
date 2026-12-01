@@ -85,22 +85,30 @@ const callFunction = async (body: any, retries = 3): Promise<any> => {
   }
 };
 
-// ─── Birth Year Gate ───
-const ADMIN_PASSWORD = '7524';
-
-const PasswordGate = ({ onAuth }: { onAuth: () => void }) => {
+// ─── Server-verified admin password gate ───
+const PasswordGate = ({ onAuth }: { onAuth: (password: string) => void }) => {
   const [answer, setAnswer] = useState('');
   const [error, setError] = useState(false);
+  const [verifying, setVerifying] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (answer.trim() === ADMIN_PASSWORD) {
-      onAuth();
-      toast({ title: '🔓 Access granted', description: 'Welcome to Sarina Admin' });
-    } else {
+    setVerifying(true);
+    try {
+      const result = await callFunction({ action: 'verify_password', password: answer.trim() }, 0);
+      if (result.valid) {
+        onAuth(answer.trim());
+        toast({ title: 'Access granted', description: 'Welcome to Sarina Admin' });
+        return;
+      }
       setError(true);
-      toast({ title: '❌ Incorrect answer', description: 'Please try again', variant: 'destructive' });
+      toast({ title: 'Incorrect password', description: 'Please try again', variant: 'destructive' });
       setTimeout(() => setError(false), 1500);
+    } catch {
+      setError(true);
+      toast({ title: 'Could not verify password', description: 'Please try again in a moment.', variant: 'destructive' });
+    } finally {
+      setVerifying(false);
     }
   };
 
@@ -113,11 +121,11 @@ const PasswordGate = ({ onAuth }: { onAuth: () => void }) => {
               <Lock className="w-8 h-8 text-primary" />
             </div>
             <h1 className="font-serif text-2xl font-bold text-foreground">Sarina Admin</h1>
-            <p className="text-muted-foreground text-sm mt-2">Enter your first car password to continue</p>
+            <p className="text-muted-foreground text-sm mt-2">Enter the admin password to continue</p>
           </div>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-foreground mb-2">What is your first car password?</label>
+              <label className="block text-sm font-medium text-foreground mb-2">Admin password</label>
               <input
                 type="password"
                 inputMode="numeric"
@@ -131,11 +139,11 @@ const PasswordGate = ({ onAuth }: { onAuth: () => void }) => {
             </div>
             <button
               type="submit"
-              disabled={!answer.trim()}
+              disabled={!answer.trim() || verifying}
               className="w-full py-3 bg-primary text-primary-foreground rounded-xl font-medium hover:bg-primary/90 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
             >
-              <Lock className="w-4 h-4" />
-              Unlock Sarina Admin
+              {verifying ? <Loader2 className="w-4 h-4 animate-spin" /> : <Lock className="w-4 h-4" />}
+              {verifying ? 'Checking…' : 'Unlock Sarina Admin'}
             </button>
           </form>
         </div>
@@ -344,7 +352,7 @@ const ThemeEditor = () => {
 };
 
 // ─── Image Gallery Tab ───
-const ImageGallery = () => {
+const ImageGallery = ({ password }: { password: string }) => {
   const [uploading, setUploading] = useState(false);
   const [deleting, setDeleting] = useState<string | null>(null);
   const [copyMsg, setCopyMsg] = useState<string | null>(null);
@@ -354,13 +362,8 @@ const ImageGallery = () => {
   const { data: images = [], isLoading } = useQuery({
     queryKey: ['admin-images'],
     queryFn: async () => {
-      const { data, error } = await supabase.storage.from('site-images').list('', { limit: 100, sortBy: { column: 'created_at', order: 'desc' } });
-      if (error) throw error;
-      return (data || []).filter(f => f.name !== '.emptyFolderPlaceholder').map(file => ({
-        name: file.name,
-        url: `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/site-images/${file.name}`,
-        created: file.created_at,
-      }));
+      const response = await callFunction({ action: 'list_site_images', password }, 0);
+      return Array.isArray(response.images) ? response.images : [];
     },
   });
 
@@ -370,10 +373,18 @@ const ImageGallery = () => {
     setUploading(true);
     try {
       for (const file of Array.from(files)) {
-        const ext = file.name.split('.').pop() || 'png';
-        const fileName = `upload-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-        const { error } = await supabase.storage.from('site-images').upload(fileName, file, { contentType: file.type, upsert: true });
-        if (error) throw error;
+        if (!['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(file.type)) {
+          throw new Error('Use a JPG, PNG, WebP, or GIF image.');
+        }
+        if (file.size > 8 * 1024 * 1024) throw new Error('Each image must be 8 MB or smaller.');
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        let binary = '';
+        for (const byte of bytes) binary += String.fromCharCode(byte);
+        await callFunction({
+          action: 'upload_site_image',
+          password,
+          tool_call: { name: file.name, content_type: file.type, content_base64: btoa(binary) },
+        }, 0);
       }
       queryClient.invalidateQueries({ queryKey: ['admin-images'] });
       toast({ title: '✅ Uploaded', description: `${files.length} image(s) uploaded successfully` });
@@ -389,8 +400,7 @@ const ImageGallery = () => {
     if (!confirm(`Delete "${name}"?`)) return;
     setDeleting(name);
     try {
-      const { error } = await supabase.storage.from('site-images').remove([name]);
-      if (error) throw error;
+      await callFunction({ action: 'delete_site_image', password, tool_call: { name } }, 0);
       queryClient.invalidateQueries({ queryKey: ['admin-images'] });
       toast({ title: '🗑️ Deleted', description: `"${name}" removed` });
     } catch (err: any) {
@@ -1115,10 +1125,11 @@ const AIChat = () => {
 // ─── Main Dashboard ───
 const SarinaAdmin = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [adminPassword, setAdminPassword] = useState('');
   const [activeTab, setActiveTab] = useState<Tab>('chat');
 
   if (!isAuthenticated) {
-    return <PasswordGate onAuth={() => setIsAuthenticated(true)} />;
+    return <PasswordGate onAuth={(password) => { setAdminPassword(password); setIsAuthenticated(true); }} />;
   }
 
   const tabs: { id: Tab; label: string; icon: React.ReactNode }[] = [
@@ -1149,7 +1160,7 @@ const SarinaAdmin = () => {
           <Link to="/" target="_blank" className="p-1.5 hover:bg-secondary rounded-lg transition-colors text-muted-foreground" title="Preview site">
             <Eye className="w-4 h-4" />
           </Link>
-          <button onClick={() => setIsAuthenticated(false)} className="p-1.5 hover:bg-secondary rounded-lg transition-colors text-muted-foreground" title="Lock">
+          <button onClick={() => { setIsAuthenticated(false); setAdminPassword(''); }} className="p-1.5 hover:bg-secondary rounded-lg transition-colors text-muted-foreground" title="Lock">
             <LogOut className="w-4 h-4" />
           </button>
         </div>
@@ -1173,7 +1184,7 @@ const SarinaAdmin = () => {
         {activeTab === 'coupons' && <div className="flex-1 overflow-y-auto"><CouponsAdmin /></div>}
         {activeTab === 'content' && <div className="flex-1 overflow-y-auto"><ContentManager /></div>}
         {activeTab === 'theme' && <div className="flex-1 overflow-y-auto"><ThemeEditor /></div>}
-        {activeTab === 'images' && <div className="flex-1 overflow-y-auto"><ImageGallery /></div>}
+        {activeTab === 'images' && <div className="flex-1 overflow-y-auto"><ImageGallery password={adminPassword} /></div>}
       </div>
     </div>
   );

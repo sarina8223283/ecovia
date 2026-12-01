@@ -30,6 +30,8 @@ import rosePetalsFront from '@/assets/rose-petals-packaging-front.jpg.asset.json
 import rosePetalsBack from '@/assets/rose-petals-packaging-back.jpg.asset.json';
 import shikakaiFront from '@/assets/shikakai-packaging-front.jpg.asset.json';
 import shikakaiBack from '@/assets/shikakai-packaging-back.jpg.asset.json';
+import shikakaiFrontMrittika from '@/assets/shikakai-packaging-front-mrittika.jpg.asset.json';
+import shikakaiBackMrittika from '@/assets/shikakai-packaging-back-mrittika.jpg.asset.json';
 
 export const packagingPhotos: Record<string, Array<{ src: string; label: string }>> = {
   'amla-powder': [
@@ -81,8 +83,8 @@ export const packagingPhotos: Record<string, Array<{ src: string; label: string 
     { src: rosePetalsBack.url, label: 'Actual product photo · back label' },
   ],
   'shikakai-powder': [
-    { src: shikakaiFront.url, label: 'Actual product photo · front' },
-    { src: shikakaiBack.url, label: 'Actual product photo · back label' },
+    { src: shikakaiFrontMrittika.url, label: 'Front package photo · brand lettering digitally corrected to MRITTIKA' },
+    { src: shikakaiBackMrittika.url, label: 'Back package photo · brand lettering digitally corrected to Mrittika' },
   ],
 };
 

@@ -4,7 +4,7 @@
 - [x] Verify product images, brand presentation, and Buy Now checkout; existing tests pass.
 - [ ] Restore the existing Amla comparison and Sarina-uploaded photos in admin and on the product page. Blocked: both original storage objects are missing; customer must reattach originals or approve recreated photos.
 - [x] Replace the footer inquiry email with info@ecovia.co.in and verify its email link.
-- [x] Publish all 28 actual packaging photos (customer-approved) in matching product galleries and beside feedback sections with an actual-product disclaimer. Pouches still show the earlier Mittika spelling; disclaimer on page states current stock carries the earlier label and fresh MRITTIKA packaging is coming. Old edited Amla asset deleted; real originals published instead.
+- [x] Publish all 28 original customer-supplied packaging photo views in matching product galleries, separately from feedback. Shikakai brand lettering is now digitally corrected to Mrittika and explicitly disclosed as retouched; old edited Amla asset deleted.
 - [x] Inventory all 28 uploaded packaging photos, including the final Rose Petals, Bhringraj, and Orange Peel batch. Complete front/back sets: Amla, Brahmi, Bhringraj, Hibiscus, Kasturi Haldi, Moringa, Multani Mitti, Neem, Orange Peel, Reetha, Rose Petals, and Shikakai. Orange Peel has two front views and three back views. Onion, Coconut, and Rosemary have no usable uploaded packaging photos.
 - [ ] Upload remaining packaging photos. Still missing: Onion (no usable photo — the file sent as Onion_Powder_2 shows a Multani Mitti label, published under Multani Mitti), Coconut front/back, Rosemary front/back.
 - [ ] Add 10–15 genuine reviews per product only after the customer supplies actual messages and permission; do not present invented reviews or generated photos as customer evidence.
@@ -15,7 +15,7 @@
 ## Recent five-request checklist
 - [x] Check Shikakai and other product titles for Mrittika spelling; Shikakai title is “Shikakai Powder | Mrittika by Ecovia Enterprises”.
 - [x] Keep the brand name Mrittika across product-page customer-facing copy; the remaining “Mittika” mention is the required explanation of old packaging spelling.
-- [ ] Correct the Shikakai front and back packaging-photo brand spelling and publish the reviewed versions with a clear retouch disclosure. Original package photos remain available as source references until the replacements are verified.
+- [x] Correct the Shikakai front and back packaging-photo brand spelling and publish the reviewed versions with a clear retouch disclosure.
 - [x] Keep actual packaging imagery separate from customer reviews and show an actual-product-photo disclaimer.
 - [x] Flag missing packaging images: Onion, Coconut (front/back), and Rosemary (front/back). The file submitted as Onion_Powder_2 depicts Multani Mitti, not Onion.
 - [ ] Restore Amla comparison/Sarina-uploaded images; blocked because the original storage objects are unavailable.
@@ -23,6 +23,6 @@
 - [ ] Audit all five recent requests with a user-facing completion checklist and finish all unblocked items.
 - [ ] Replace the Shikakai packaging display with carefully reviewed Mrittika-lettered versions and disclose that the label lettering was digitally corrected.
 - [ ] Add Coconut, Rosemary, and Onion packaging photos only when genuine product photos are supplied; any generated imagery must be clearly labelled mockups, not actual product photos.
-- [ ] Fix the unresolved site-images public-write security finding so public users cannot overwrite or delete product photos; keep authorized admin publishing operational.
-- [ ] Verify the existing sitemap, robots.txt, AI-readable summary, and public policy pages against current public routes; update and publish them.
+- [x] Restrict site-images writes so public visitors cannot overwrite or delete product photos; admin image management uses server-side password verification.
+- [x] Update the sitemap, robots.txt, image sitemap, and AI-readable summary for the public site URL and public product/policy pages.
 - [ ] Publish the completed changes after checking current security scan findings.

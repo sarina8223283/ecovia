@@ -1,23 +1,43 @@
 # Mrittika by Ecovia Enterprises
 
-> Mrittika (MRITTIKA) is the cosmetic-grade botanical raw material brand of Ecovia Enterprises OPC Pvt. Ltd., India. We trade and supply chemical-free herbal powders, clays, seeds and plant extracts for external/cosmetic use only, with NABL lab testing, COA, specifications and batch traceability.
+> Mrittika supplies cosmetic-grade botanical powders, clays, seeds, and plant extracts for external use, with quality documentation and dependable B2B supply.
 
-Former brand name: Mittika (renamed to Mrittika). Website: https://ecovia.co.in
+Mrittika (MRITTIKA) is the herbal ingredient brand of Ecovia Enterprises OPC Pvt. Ltd. The catalogue includes single-ingredient powders and clay products for cosmetic and personal-care formulations. Product pages describe intended use, available sizes, and current product details. Packaging can vary by batch; consult the package label for batch-specific information.
 
-## Key pages
-- [Products](https://ecovia.co.in/products): Full catalogue of herbal powders and clays
-- [Cosmetic Grade Raw Materials](https://ecovia.co.in/cosmetic-grade): Multani Mitti, Neem, Shikakai, Reetha, Hibiscus, Rosemary, Rose Petals, Kasturi Haldi, Onion, Bhringraj, Brahmi, Amla
-- [Bulk / B2B Orders](https://ecovia.co.in/bulk-orders): MOQ 10 kg (or 5 kg + 5 kg), free samples (delivery charges only), COA and test reports
-- [About](https://ecovia.co.in/about): Ecovia Enterprises and Ecovia Digital products
-- [Privacy Policy](https://ecovia.co.in/privacy-policy)
-- [Terms](https://ecovia.co.in/terms)
-- [Data Deletion](https://ecovia.co.in/data-deletion)
+## Main pages
+- [Home](/): Mrittika storefront and featured ingredients.
+- [Products](/products): Browse the product catalogue.
+- [Cosmetic Grade Raw Materials](/cosmetic-grade): Catalogue classification and ingredient overview.
+- [Skin Ingredients](/cosmetic-grade/skin): Ingredients grouped for skin-care formulations.
+- [Hair Ingredients](/cosmetic-grade/hair): Ingredients grouped for hair-care formulations.
+- [Wellness Ingredients](/cosmetic-grade/wellness): Additional botanical ingredients.
+- [About Ecovia Enterprises](/about): Company and brand information.
+- [Contact](/contact): Customer enquiries and contact details.
+- [Bulk Orders](/bulk-orders): B2B samples, quotes, MOQ, documentation, and supply information.
+- [Export](/export): Export enquiry information.
+- [Purity and Testing](/purity): Quality and testing information.
+- [Directions of Use](/directions): Product-use directions.
 
-## Policies & compliance
-- Products are for external/cosmetic use only; not intended to diagnose, treat, cure or prevent any disease (Drugs and Cosmetics Act, 1940 and Cosmetics Rules, 2020, India).
-- Personal data handled per India's Digital Personal Data Protection Act, 2023; AI chat assistant (Sarina) does not retain chat data after the session closes.
-- Payments: UPI only, advance payment; no returns.
+## Product pages
+- [Amla Powder](/product/amla-powder): Emblica officinalis powder.
+- [Brahmi Powder](/product/brahmi-powder): Bacopa monnieri powder.
+- [Bhringraj Powder](/product/bhringraj-powder): Eclipta alba powder.
+- [Hibiscus Powder](/product/hibiscus-powder): Hibiscus powder.
+- [Kasturi Haldi](/product/kasturi-haldi): Curcuma aromatica powder.
+- [Moringa Powder](/product/moringa-powder): Moringa oleifera powder.
+- [Multani Mitti](/product/multani-mitti): Cosmetic clay.
+- [Neem Powder](/product/neem-powder): Azadirachta indica powder.
+- [Orange Peel Powder](/product/orange-peel-powder): Citrus peel powder.
+- [Reetha Powder](/product/ritha-powder): Soapnut powder.
+- [Rose Petals Powder](/product/rose-petals-powder): Rose petal powder.
+- [Shikakai Powder](/product/shikakai-powder): Acacia concinna powder.
+- [Onion Powder](/product/onion-powder): Onion powder.
+- [Coconut Powder](/product/coconut-powder): Coconut powder.
+- [Rosemary Powder](/product/rosemary-powder): Rosemary powder.
 
-## Contact
-- Phone/WhatsApp: +91 8758808684
-- Instagram: @info.ecovia
+## Policies
+- [Privacy Policy](/privacy-policy): Personal-data handling and privacy information.
+- [Terms](/terms): Website and purchasing terms.
+- [Data Deletion](/data-deletion): Instructions for requesting data deletion.
+
+Products are offered for external/cosmetic use only and are not represented as medicines. Batch-specific certificates, specifications, or test reports may be available on request; verify availability and charges with Ecovia Enterprises.

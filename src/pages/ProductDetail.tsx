@@ -583,11 +583,17 @@ const ProductDetail = () => {
               Actual Product Photos
             </h2>
             <p className="text-sm text-muted-foreground mb-2">
-              Disclaimer: these are real photographs of the actual product packaging — what you receive will look like this. They are not customer-submitted feedback.
+              These are supplied product-package photographs, shown separately from customer feedback.
             </p>
-            <p className="text-xs text-muted-foreground/80 mb-6">
-              Note: current stock still carries the earlier “Mittika” label spelling; freshly printed packaging reads MRITTIKA.
-            </p>
+            {product.id === 'shikakai-powder' ? (
+              <p className="text-xs text-muted-foreground/80 mb-6">
+                Disclosure: the brand lettering in these Shikakai photos was digitally corrected from “Mittika” to “Mrittika.” The images are retouched references, not proof of the label on current stock; please check the package you receive.
+              </p>
+            ) : (
+              <p className="text-xs text-muted-foreground/80 mb-6">
+                Note: some current stock still carries the earlier “Mittika” label spelling; newly printed packaging reads MRITTIKA.
+              </p>
+            )}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {packagingPhotos[product.id].map(photo => (
                 <figure key={photo.src}>

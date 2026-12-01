@@ -248,10 +248,80 @@ serve(async (req) => {
     const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
+    const hasValidAdminPassword = async (candidate: unknown): Promise<boolean> => {
+      if (typeof candidate !== "string" || candidate.length === 0 || candidate.length > 128) return false;
+      const { data, error } = await supabase
+        .from("admin_settings")
+        .select("setting_value")
+        .eq("setting_key", "admin_password")
+        .maybeSingle();
+      return !error && data?.setting_value === candidate;
+    };
+
+    if (["list_site_images", "upload_site_image", "delete_site_image"].includes(action)) {
+      if (!(await hasValidAdminPassword(password))) {
+        return new Response(JSON.stringify({ error: "Unauthorized" }), {
+          status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+
+      const imageStorage = supabase.storage.from("site-images");
+      if (action === "list_site_images") {
+        const { data, error } = await imageStorage.list("", { limit: 100, sortBy: { column: "created_at", order: "desc" } });
+        if (error) throw error;
+        const images = (data || []).filter((file: any) => file.name !== ".emptyFolderPlaceholder" && file.id)
+          .map((file: any) => ({
+            name: file.name,
+            url: imageStorage.getPublicUrl(file.name).data.publicUrl,
+            created: file.created_at,
+          }));
+        return new Response(JSON.stringify({ success: true, images }), {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+
+      if (action === "upload_site_image") {
+        const contentType = tool_call?.content_type;
+        const extensionByType: Record<string, string> = {
+          "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif",
+        };
+        const encoded = tool_call?.content_base64;
+        if (!extensionByType[contentType] || typeof encoded !== "string" || encoded.length === 0 || encoded.length > 11_200_000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)) {
+          return new Response(JSON.stringify({ error: "Invalid image. Use JPG, PNG, WebP, or GIF up to 8 MB." }), {
+            status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+          });
+        }
+        const bytes = Uint8Array.from(atob(encoded), (character) => character.charCodeAt(0));
+        if (bytes.byteLength > 8 * 1024 * 1024) {
+          return new Response(JSON.stringify({ error: "Images must be 8 MB or smaller." }), {
+            status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+          });
+        }
+        const fileName = `upload-${Date.now()}-${crypto.randomUUID()}.${extensionByType[contentType]}`;
+        const { error } = await imageStorage.upload(fileName, bytes, { contentType, upsert: false });
+        if (error) throw error;
+        return new Response(JSON.stringify({ success: true, name: fileName, url: imageStorage.getPublicUrl(fileName).data.publicUrl }), {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+
+      const imageName = tool_call?.name;
+      if (typeof imageName !== "string" || imageName.length === 0 || imageName.length > 255 || imageName.includes("/") || imageName === "." || imageName === "..") {
+        return new Response(JSON.stringify({ error: "Invalid image name." }), {
+          status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      const { error } = await imageStorage.remove([imageName]);
+      if (error) throw error;
+      return new Response(JSON.stringify({ success: true }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     // Verify admin password
     if (action === "verify_password") {
-      const { data } = await supabase.from("admin_settings").select("setting_value").eq("setting_key", "admin_password").single();
-      return new Response(JSON.stringify({ valid: data?.setting_value === password }), {
+      const valid = await hasValidAdminPassword(password);
+      return new Response(JSON.stringify({ valid }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
