@@ -21,6 +21,7 @@ export type Database = {
           setting_value: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           setting_key: string
@@ -44,6 +45,7 @@ export type Database = {
           sent_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           coupon_id?: string | null
           full_name?: string | null
@@ -83,6 +85,7 @@ export type Database = {
           min_order: number
           product_id: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           code: string
@@ -122,6 +125,7 @@ export type Database = {
           service: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           company?: string | null
           created_at?: string
@@ -157,6 +161,7 @@ export type Database = {
           status: string
           user_id_meta: string | null
         }
+        ComputedFields: never
         Insert: {
           confirmation_code: string
           created_at?: string
@@ -186,6 +191,7 @@ export type Database = {
           total_price: number
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -242,6 +248,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           coupon_code?: string | null
@@ -303,6 +310,7 @@ export type Database = {
           referrer_source: string | null
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -332,6 +340,7 @@ export type Database = {
           otp_code: string
           password: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           created_at?: string
@@ -367,6 +376,7 @@ export type Database = {
           reviewer_location: string | null
           reviewer_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           delivery_rating?: number | null
@@ -407,6 +417,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           city?: string | null
@@ -446,6 +457,7 @@ export type Database = {
           metadata: Json | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           content_key: string
           content_type?: string
@@ -475,6 +487,7 @@ export type Database = {
           theme_value: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           theme_key: string
