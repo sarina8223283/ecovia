@@ -6,7 +6,7 @@
 - [x] Replace the footer inquiry email with info@ecovia.co.in and verify its email link.
 - [x] Publish all 28 original customer-supplied packaging photo views in matching product galleries, separately from feedback. Shikakai brand lettering is now digitally corrected to Mrittika and explicitly disclosed as retouched; old edited Amla asset deleted.
 - [x] Inventory all 28 uploaded packaging photos, including the final Rose Petals, Bhringraj, and Orange Peel batch. Complete front/back sets: Amla, Brahmi, Bhringraj, Hibiscus, Kasturi Haldi, Moringa, Multani Mitti, Neem, Orange Peel, Reetha, Rose Petals, and Shikakai. Orange Peel has two front views and three back views. Onion, Coconut, and Rosemary have no usable uploaded packaging photos.
-- [ ] Upload remaining packaging photos. Still missing: Onion (no usable photo — the file sent as Onion_Powder_2 shows a Multani Mitti label, published under Multani Mitti), Coconut front/back, Rosemary front/back.
+- [ ] Receive genuine packaging photos for Onion, Coconut, and Rosemary if they become available. The file sent as Onion_Powder_2 depicts Multani Mitti and is published there; labelled mockups are being added separately.
 - [ ] Add 10–15 genuine reviews per product only after the customer supplies actual messages and permission; do not present invented reviews or generated photos as customer evidence.
 - [x] Check all 15 published catalog photos: inspected bowl lettering reads Mrittika. Unaccepted historical packaging remains excluded.
 - [ ] Make public pages readable without JavaScript. Diagnosis: published HTML is an empty SPA shell; customer declined the server-rendering upgrade. Existing framework retained. Added missing public-page metadata and corrected sitemap membership; latest crawler files require publishing to reach the live site.
@@ -17,12 +17,12 @@
 - [x] Keep the brand name Mrittika across product-page customer-facing copy; the remaining “Mittika” mention is the required explanation of old packaging spelling.
 - [x] Correct the Shikakai front and back packaging-photo brand spelling and publish the reviewed versions with a clear retouch disclosure.
 - [x] Keep actual packaging imagery separate from customer reviews and show an actual-product-photo disclaimer.
-- [x] Flag missing packaging images: Onion, Coconut (front/back), and Rosemary (front/back). The file submitted as Onion_Powder_2 depicts Multani Mitti, not Onion.
+- [x] Flag missing genuine packaging images for Onion, Coconut, and Rosemary; the file submitted as Onion_Powder_2 depicts Multani Mitti, not Onion.
 - [ ] Restore Amla comparison/Sarina-uploaded images; blocked because the original storage objects are unavailable.
 - [ ] Add genuine product reviews only after the customer supplies review text and permission.
 - [ ] Audit all five recent requests with a user-facing completion checklist and finish all unblocked items.
-- [ ] Replace the Shikakai packaging display with carefully reviewed Mrittika-lettered versions and disclose that the label lettering was digitally corrected.
-- [ ] Add Coconut, Rosemary, and Onion packaging photos only when genuine product photos are supplied; any generated imagery must be clearly labelled mockups, not actual product photos.
+- [x] Replace the Shikakai packaging display with reviewed Mrittika-lettered versions and disclose that the label lettering was digitally corrected.
+- [ ] Add clearly labelled concept-only packaging mockups for Coconut, Rosemary, and Onion; never present them as actual product photos.
 - [x] Restrict site-images writes so public visitors cannot overwrite or delete product photos; admin image management uses server-side password verification.
 - [x] Update the sitemap, robots.txt, image sitemap, and AI-readable summary for the public site URL and public product/policy pages.
 - [ ] Publish the completed changes after checking current security scan findings.
