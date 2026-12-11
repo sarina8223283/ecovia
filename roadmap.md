@@ -22,7 +22,7 @@
 - [ ] Add genuine product reviews only after the customer supplies review text and permission.
 - [ ] Audit all five recent requests with a user-facing completion checklist and finish all unblocked items.
 - [x] Replace the Shikakai packaging display with reviewed Mrittika-lettered versions and disclose that the label lettering was digitally corrected.
-- [ ] Add clearly labelled concept-only packaging mockups for Coconut, Rosemary, and Onion; never present them as actual product photos.
+- [ ] Remove the unintegrated Coconut, Rosemary, and Onion concept mockup assets at the user's request; continue to show these products without false real-photo claims until genuine photos are supplied.
 - [x] Restrict site-images writes so public visitors cannot overwrite or delete product photos; admin image management uses server-side password verification.
 - [x] Update the sitemap, robots.txt, image sitemap, and AI-readable summary for the public site URL and public product/policy pages.
 - [ ] Publish the completed changes after checking current security scan findings.
